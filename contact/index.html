@@ -109,10 +109,10 @@
     grid-template-columns: 1fr auto;
     gap: 32px;
     align-items: center;
-    padding: 28px 32px;
-    background: #F4F6F8;
+    padding: 36px;
+    background: var(--paper-2);
     border-radius: var(--radius-lg);
-    box-shadow: 0 18px 40px -22px rgba(13,58,58,0.15);
+    box-shadow: 0 24px 56px -22px rgba(13,58,58,0.20);
     text-align: left;
   }
   .support-card-content {
@@ -122,20 +122,40 @@
     gap: 10px;
   }
   .support-card .eyebrow { margin: 0; }
-  .support-card h3 {
+  /* Shared heading + body style so the support card and form card read as a matched pair */
+  .support-card h2,
+  .form-card-title {
     font-size: 1.35rem;
     font-weight: 500;
     letter-spacing: -0.01em;
+    line-height: 1.25;
     color: var(--ink);
     margin: 0;
   }
-  .support-card p {
+  .support-card p,
+  .form-card-sub {
     font-size: 0.98rem;
     font-weight: 400;
     color: var(--muted);
     line-height: 1.65;
     margin: 0;
   }
+  .support-card-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--indigo);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .support-card-link:hover { color: var(--ink); }
+  .form-card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .form-card-head .eyebrow { margin: 0; }
   .support-card .btn {
     white-space: nowrap;
     background: #180F60;
@@ -151,7 +171,7 @@
     box-shadow: 0 8px 20px -8px rgba(24,15,96,0.45);
   }
   @media (max-width: 600px) {
-    .support-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+    .support-card { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px; }
   }
 
   /* ── Form card ── */
@@ -248,7 +268,7 @@
         <a href="../resources/index.html" class="nav-sep">Resources</a>
       </div>
       <div class="nav-cta" id="nav-menu">
-        <a class="btn btn-ghost" href="#hubspot-form">Schedule a demo</a>
+        <a class="btn btn-ghost" href="#contact-form">Schedule a demo</a>
         <a class="btn btn-primary" href="https://secure.sureadhere.com/" target="_blank" rel="noopener">Sign In</a>
         <div class="nav-lang" aria-label="Language">
           <div class="gtranslate_wrapper"></div>
@@ -270,25 +290,33 @@
 
       <div class="contact-intro">
         <h1>Get In <em>Touch</em></h1>
-        <p>Tell us what you're looking for and our team will be in touch.</p>
+        <p>Choose the option below that fits what you need.</p>
       </div>
 
-      <div class="form-card">
+      <!-- Existing customers are routed to the support portal BEFORE the sales form,
+           so they see it without scrolling. -->
+      <div class="support-card" id="support">
+        <div class="support-card-content">
+          <span class="eyebrow">FOR CURRENT CLIENTS</span>
+          <h2>Need help with SureAdhere?</h2>
+          <p>Current clients can open a ticket with our support team for a faster response. Prospective clients can use the form below to contact our partnerships team.</p>
+          <a class="support-card-link" href="https://dimagi.atlassian.net/wiki/spaces/sa/pages/2144174470/SureAdhere+Help+Center+Resources" target="_blank" rel="noopener">Or browse help guides and documentation</a>
+        </div>
+        <a class="btn btn-arrow" href="https://sureadhere.atlassian.net/servicedesk/customer/portals" target="_blank" rel="noopener">Open a support ticket</a>
+      </div>
+
+      <div class="form-card" id="contact-form">
+        <div class="form-card-head">
+          <span class="eyebrow">FOR PROSPECTIVE CLIENTS</span>
+          <h2 class="form-card-title">Interested in learning more about SureAdhere?</h2>
+          <p class="form-card-sub">Schedule a demo, ask about pricing, or talk to our team.</p>
+        </div>
         <div id="hubspot-form">
           <div class="form-fallback" id="hubspot-form-fallback">
             <strong>Loading form&hellip;</strong>
             <p style="margin:8px 0 0;">If the form does not appear, email us at <a href="mailto:sureadhere-help@dimagi.com">sureadhere-help@dimagi.com</a>.</p>
           </div>
         </div>
-      </div>
-
-      <div class="support-card">
-        <div class="support-card-content">
-          <span class="eyebrow">FOR EXISTING USERS</span>
-          <h2>Looking for support?</h2>
-          <p>Find product docs, troubleshooting, and how-to guides on the SureAdhere Help Site.</p>
-        </div>
-        <a class="btn btn-arrow" href="https://dimagi.atlassian.net/wiki/spaces/sa/overview" target="_blank" rel="noopener">Visit the Help Site</a>
       </div>
 
     </div>
